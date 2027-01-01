@@ -1,0 +1,13 @@
+name: Release
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: for z in *.zip; do [ -f "$z" ] && unzip -o "$z"; done; true
+      - run: gh release create "v1.0-${{ github.run_number }}" *.jar --title "Bunny Client" --notes "Minecraft 1.21.11"
+        env:
+          GH_TOKEN: ${{ github.token }}
